@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema dasar aplikasi -->
+    <style name="Theme.FinTrack" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Mengatur warna status bar (bagian paling atas layar HP) -->
+        <item name="android:statusBarColor">@color/primary_blue</item>
+        <!-- Mengatur warna teks status bar (biarkan putih) -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

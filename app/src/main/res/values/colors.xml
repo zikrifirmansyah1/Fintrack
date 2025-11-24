@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Warna Utama FinTrack (Sesuai kode Kotlin) -->
+    <color name="primary_blue">#2563EB</color>      <!-- Blue 600 -->
+    <color name="secondary_indigo">#4F46E5</color>  <!-- Indigo 600 -->
+    <color name="background_gray">#F9FAFB</color>   <!-- Gray 50 -->
+
+    <!-- Warna Status (Budget/Alerts) -->
+    <color name="status_green">#22C55E</color>
+    <color name="status_yellow">#EAB308</color>
+    <color name="status_red">#EF4444</color>
+</resources>
