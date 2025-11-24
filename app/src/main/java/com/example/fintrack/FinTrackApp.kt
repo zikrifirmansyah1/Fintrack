@@ -21,8 +21,7 @@ import androidx.compose.material.icons.outlined.Savings
 @Composable
 fun FinTrackApp() {
     // --- STATE MANAGEMENT ---
-
-    // 1. UPDATE: Default screen dimulai dari "login"
+    // Default screen dimulai dari "login"
     var currentScreen by remember { mutableStateOf("login") }
 
     // Mock Data Init
@@ -43,16 +42,15 @@ fun FinTrackApp() {
     val totalExpense = transactions.filter { it.type == "expense" }.sumOf { it.amount }
     val balance = totalIncome - totalExpense
 
-    // --- LOGIC NAVIGASI UTAMA ---
+    // --- LOGIC PERPINDAHAN SCREEN UTAMA ---
 
-    // Cek apakah sedang di halaman Auth (Login/Lupa Password)
+    // 1. Jika screen Login atau Forgot Password -> Tampilkan Full Screen (Tanpa Bottom Bar)
     if (currentScreen == "login" || currentScreen == "forgot_password") {
-        // Tampilkan Full Screen Putih (Tanpa TopBar/BottomBar)
         Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
             when (currentScreen) {
                 "login" -> LoginScreen(
-                    onLoginSuccess = { currentScreen = "dashboard" }, // Pindah ke Dashboard jika login sukses
-                    onForgotPassword = { currentScreen = "forgot_password" } // Pindah ke layar Lupa Password
+                    onLoginSuccess = { currentScreen = "dashboard" }, // Pindah ke Dashboard
+                    onForgotPassword = { currentScreen = "forgot_password" } // Ke Lupa Password
                 )
                 "forgot_password" -> ForgotPasswordScreen(
                     onNavigateBack = { currentScreen = "login" } // Kembali ke Login
@@ -60,7 +58,7 @@ fun FinTrackApp() {
             }
         }
     } else {
-        // Tampilkan Aplikasi Utama (Dashboard dkk) dengan Scaffold
+        // 2. Jika screen Dashboard/Transaksi/Laporan -> Tampilkan Scaffold dengan Bottom Bar
         Scaffold(
             topBar = {
                 CenterAlignedTopAppBar(
@@ -123,6 +121,7 @@ fun FinTrackApp() {
                         transactions = transactions,
                         budgets = budgets,
                         onSeeAll = { currentScreen = "transactions" },
+                        // Callback Edit Budget
                         onUpdateBudget = { category, newLimit ->
                             val index = budgets.indexOfFirst { it.category == category }
                             if (index != -1) {
@@ -150,6 +149,10 @@ fun FinTrackApp() {
                                 val goal = savings[index]
                                 savings[index] = goal.copy(current = goal.current + amount)
                             }
+                        },
+                        // Callback Hapus Tabungan
+                        onDelete = { id ->
+                            savings.removeIf { it.id == id }
                         }
                     )
                 }
